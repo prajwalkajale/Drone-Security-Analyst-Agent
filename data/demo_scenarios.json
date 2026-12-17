@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "scenario_id": "night_loiter",
+      "title": "Person at gate after midnight",
+      "description": "Controlled text-frame simulation; presence between observations is assumed only within the configured sampling gap.",
+      "frames": [
+        {
+          "frame_id": "NL-001",
+          "timestamp": "2026-12-17T00:01:00Z",
+          "zone": "main_gate",
+          "description": "A person stands near the main gate.",
+          "detections": [
+            {
+              "object_type": "person",
+              "attributes": {
+                "track_id": "P-1"
+              },
+              "action": "standing",
+              "confidence": 0.91,
+              "description": "Person standing near gate"
+            }
+          ]
+        },
+        {
+          "frame_id": "NL-002",
+          "timestamp": "2026-12-17T00:01:40Z",
+          "zone": "main_gate",
+          "description": "The same person remains near the main gate.",
+          "detections": [
+            {
+              "object_type": "person",
+              "attributes": {
+                "track_id": "P-1"
+              },
+              "action": "standing",
+              "confidence": 0.91,
+              "description": "Person standing near gate"
+            }
+          ]
+        },
+        {
+          "frame_id": "NL-003",
+          "timestamp": "2026-12-17T00:02:10Z",
+          "zone": "main_gate",
+          "description": "The person is still near the main gate.",
+          "detections": [
+            {
+              "object_type": "person",
+              "attributes": {
+                "track_id": "P-1"
+              },
+              "action": "standing",
+              "confidence": 0.91,
+              "description": "Person standing near gate"
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "timestamp": "2026-12-17T00:00:00Z",
+          "location": "main_gate",
+          "altitude_m": 30,
+          "battery_percent": 92
+        }
+      ],
+      "expected_alert_rules": [
+        "R1"
+      ],
+      "expected_review_reasons": [],
+      "expected_visit_count": 1
+    },
+    {
+      "scenario_id": "repeat_truck",
+      "title": "Blue pickup visits twice",
+      "description": "Two visits; the first contains gate and garage frames.",
+      "frames": [
+        {
+          "frame_id": "RT-001",
+          "timestamp": "2026-12-17T09:00:00Z",
+          "zone": "gate",
+          "description": "Blue Ford F150 enters at the gate.",
+          "detections": [
+            {
+              "object_type": "truck",
+              "attributes": {
+                "color": "blue",
+                "make": "Ford",
+                "model": "F150"
+              },
+              "action": "entering",
+              "confidence": 0.94,
+              "description": "Blue Ford F150"
+            }
+          ]
+        },
+        {
+          "frame_id": "RT-002",
+          "timestamp": "2026-12-17T09:01:00Z",
+          "zone": "garage",
+          "description": "Blue Ford F150 is near the garage.",
+          "detections": [
+            {
+              "object_type": "truck",
+              "attributes": {
+                "color": "blue",
+                "make": "Ford",
+                "model": "F150"
+              },
+              "action": "parked",
+              "confidence": 0.93,
+              "description": "Blue Ford F150"
+            }
+          ]
+        },
+        {
+          "frame_id": "RT-003",
+          "timestamp": "2026-12-17T14:00:00Z",
+          "zone": "gate",
+          "description": "Blue Ford F150 returns to the gate.",
+          "detections": [
+            {
+              "object_type": "truck",
+              "attributes": {
+                "color": "blue",
+                "make": "Ford",
+                "model": "F150"
+              },
+              "action": "entering",
+              "confidence": 0.92,
+              "description": "Blue Ford F150"
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "timestamp": "2026-12-17T08:59:00Z",
+          "location": "gate",
+          "altitude_m": 32,
+          "battery_percent": 83
+        },
+        {
+          "timestamp": "2026-12-17T13:59:00Z",
+          "location": "gate",
+          "altitude_m": 31,
+          "battery_percent": 75
+        }
+      ],
+      "expected_alert_rules": [],
+      "expected_review_reasons": [],
+      "expected_visit_count": 2
+    },
+    {
+      "scenario_id": "delivery",
+      "title": "Expected daytime delivery",
+      "description": "An unknown van and a person with a parcel are logged without an immediate security alert.",
+      "frames": [
+        {
+          "frame_id": "DL-001",
+          "timestamp": "2026-12-17T12:00:00Z",
+          "zone": "gate",
+          "description": "A white van stops at the gate.",
+          "detections": [
+            {
+              "object_type": "van",
+              "attributes": {
+                "color": "white",
+                "body": "van"
+              },
+              "action": "stopped",
+              "confidence": 0.9,
+              "description": "White van"
+            }
+          ]
+        },
+        {
+          "frame_id": "DL-002",
+          "timestamp": "2026-12-17T12:01:00Z",
+          "zone": "driveway",
+          "description": "A person carries a parcel from the van.",
+          "detections": [
+            {
+              "object_type": "person",
+              "attributes": {
+                "track_id": "P-D1"
+              },
+              "action": "carrying parcel",
+              "confidence": 0.89,
+              "description": "Person carrying parcel"
+            }
+          ]
+        },
+        {
+          "frame_id": "DL-003",
+          "timestamp": "2026-12-17T12:03:00Z",
+          "zone": "gate",
+          "description": "The van leaves the property.",
+          "detections": [
+            {
+              "object_type": "van",
+              "attributes": {
+                "color": "white",
+                "body": "van"
+              },
+              "action": "leaving",
+              "confidence": 0.9,
+              "description": "White van"
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "timestamp": "2026-12-17T11:59:00Z",
+          "location": "gate",
+          "altitude_m": 30,
+          "battery_percent": 71
+        }
+      ],
+      "expected_alert_rules": [],
+      "expected_review_reasons": [],
+      "expected_visit_count": 2
+    },
+    {
+      "scenario_id": "perimeter_entry",
+      "title": "Person at perimeter at night",
+      "description": "Restricted-zone event for immediate rule evaluation.",
+      "frames": [
+        {
+          "frame_id": "PE-001",
+          "timestamp": "2026-12-17T02:15:00Z",
+          "zone": "perimeter",
+          "description": "A person climbs over the perimeter fence.",
+          "detections": [
+            {
+              "object_type": "person",
+              "attributes": {
+                "track_id": "P-2"
+              },
+              "action": "climbing fence",
+              "confidence": 0.93,
+              "description": "Person at perimeter fence"
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "timestamp": "2026-12-17T02:14:00Z",
+          "location": "perimeter",
+          "altitude_m": 29,
+          "battery_percent": 65
+        }
+      ],
+      "expected_alert_rules": [
+        "R3"
+      ],
+      "expected_review_reasons": [],
+      "expected_visit_count": 1
+    },
+    {
+      "scenario_id": "low_battery",
+      "title": "Low drone battery",
+      "description": "Telemetry-only safety check associated with a frame.",
+      "frames": [
+        {
+          "frame_id": "LB-001",
+          "timestamp": "2026-12-17T12:30:00Z",
+          "zone": "garage",
+          "description": "Garage is clear.",
+          "detections": []
+        }
+      ],
+      "telemetry": [
+        {
+          "timestamp": "2026-12-17T12:29:00Z",
+          "location": "garage",
+          "altitude_m": 30,
+          "battery_percent": 22
+        }
+      ],
+      "expected_alert_rules": [
+        "R6"
+      ],
+      "expected_review_reasons": [],
+      "expected_visit_count": 0
+    },
+    {
+      "scenario_id": "uncertain_shape",
+      "title": "Blurry shape near garage",
+      "description": "Low confidence is deliberately kept for human review.",
+      "frames": [
+        {
+          "frame_id": "US-001",
+          "timestamp": "2026-12-17T23:30:00Z",
+          "zone": "garage",
+          "description": "A blurry shape is visible near the garage.",
+          "detections": [
+            {
+              "object_type": "unknown",
+              "attributes": {},
+              "action": "unclear",
+              "confidence": 0.3,
+              "description": "Unclear shape"
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "timestamp": "2026-12-17T23:29:00Z",
+          "location": "garage",
+          "altitude_m": 30,
+          "battery_percent": 58
+        }
+      ],
+      "expected_alert_rules": [],
+      "expected_review_reasons": [
+        "low_confidence"
+      ],
+      "expected_visit_count": 1
+    },
+    {
+      "scenario_id": "resident_arrival",
+      "title": "Registered resident car arrives",
+      "description": "Known resident vehicle should not be treated as an unknown night vehicle.",
+      "frames": [
+        {
+          "frame_id": "RA-001",
+          "timestamp": "2026-12-17T23:00:00Z",
+          "zone": "gate",
+          "description": "Registered resident car arrives.",
+          "detections": [
+            {
+              "object_type": "car",
+              "attributes": {
+                "registered_resident": true,
+                "color": "silver"
+              },
+              "action": "arriving",
+              "confidence": 0.96,
+              "description": "Registered resident car"
+            }
+          ]
+        }
+      ],
+      "telemetry": [
+        {
+          "timestamp": "2026-12-17T22:59:00Z",
+          "location": "gate",
+          "altitude_m": 30,
+          "battery_percent": 61
+        }
+      ],
+      "expected_alert_rules": [],
+      "expected_review_reasons": [],
+      "expected_visit_count": 1
+    }
+  ]
+}

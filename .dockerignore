@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+**/*secret*
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+.venv/
+venv/
+work/

@@ -1,0 +1,102 @@
+{
+  "scenario_count": 7,
+  "passed": 7,
+  "failed": 0,
+  "exact_scenario_match_rate": 1.0,
+  "results": [
+    {
+      "scenario_id": "night_loiter",
+      "title": "Person at gate after midnight",
+      "pass": true,
+      "expected_alert_rules": [
+        "R1"
+      ],
+      "actual_alert_rules": [
+        "R1"
+      ],
+      "expected_review_reasons": [],
+      "actual_review_reasons": [],
+      "expected_visits": 1,
+      "actual_visits": 1
+    },
+    {
+      "scenario_id": "repeat_truck",
+      "title": "Blue pickup visits twice",
+      "pass": true,
+      "expected_alert_rules": [],
+      "actual_alert_rules": [],
+      "expected_review_reasons": [],
+      "actual_review_reasons": [],
+      "expected_visits": 2,
+      "actual_visits": 2
+    },
+    {
+      "scenario_id": "delivery",
+      "title": "Expected daytime delivery",
+      "pass": true,
+      "expected_alert_rules": [],
+      "actual_alert_rules": [],
+      "expected_review_reasons": [],
+      "actual_review_reasons": [],
+      "expected_visits": 2,
+      "actual_visits": 2
+    },
+    {
+      "scenario_id": "perimeter_entry",
+      "title": "Person at perimeter at night",
+      "pass": true,
+      "expected_alert_rules": [
+        "R3"
+      ],
+      "actual_alert_rules": [
+        "R3"
+      ],
+      "expected_review_reasons": [],
+      "actual_review_reasons": [],
+      "expected_visits": 1,
+      "actual_visits": 1
+    },
+    {
+      "scenario_id": "low_battery",
+      "title": "Low drone battery",
+      "pass": true,
+      "expected_alert_rules": [
+        "R6"
+      ],
+      "actual_alert_rules": [
+        "R6"
+      ],
+      "expected_review_reasons": [],
+      "actual_review_reasons": [],
+      "expected_visits": 0,
+      "actual_visits": 0
+    },
+    {
+      "scenario_id": "uncertain_shape",
+      "title": "Blurry shape near garage",
+      "pass": true,
+      "expected_alert_rules": [],
+      "actual_alert_rules": [],
+      "expected_review_reasons": [
+        "low_confidence"
+      ],
+      "actual_review_reasons": [
+        "low_confidence"
+      ],
+      "expected_visits": 1,
+      "actual_visits": 1
+    },
+    {
+      "scenario_id": "resident_arrival",
+      "title": "Registered resident car arrives",
+      "pass": true,
+      "expected_alert_rules": [],
+      "actual_alert_rules": [],
+      "expected_review_reasons": [],
+      "actual_review_reasons": [],
+      "expected_visits": 1,
+      "actual_visits": 1
+    }
+  ],
+  "interpretation": "Controlled scenario regression only. This measures agreement with hand-authored expectations; it is not real-world accuracy or a vision-model evaluation."
+}

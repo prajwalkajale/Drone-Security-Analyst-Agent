@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: drone-security-analyst
+    runtime: docker
+    plan: 0.5c-512mb
+    healthCheckPath: /
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: TRUST_PROXY_HEADERS
+        value: "true"

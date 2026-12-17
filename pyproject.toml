@@ -1,0 +1,17 @@
+[project]
+name = "drone-security-analyst"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+drone-analyst = "drone_analyst.web:main"
+drone-evaluate = "drone_analyst.evaluation:main"
+drone-analyst-api-check = "drone_analyst.real_api_check:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

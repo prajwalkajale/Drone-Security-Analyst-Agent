@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perimeter | Drone Security Analyst</title>
+  <style>
+    :root { color-scheme: light; --ink:#172822; --muted:#718078; --line:#e1e9e4; --paper:#f6f8f5; --green:#1f6b4d; --pale:#e7f2eb; --amber:#a85b12; --red:#a3332a; --navy:#18332b; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    header { background:var(--navy); color:white; padding:20px max(24px,calc((100vw - 1380px)/2)); display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.02em; } .mark { display:grid; place-items:center; width:34px;height:34px;border:1px solid #658575;border-radius:10px;color:#a5d8b5;font-size:18px; }
+    .status { color:#b7d7c3;font-size:12px; letter-spacing:.08em;text-transform:uppercase; }
+    main { max-width:1380px;margin:28px auto;padding:0 24px 56px; } .intro { display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px; } h1 {font-size:28px;line-height:1.15;margin:0 0 8px;letter-spacing:-.03em;} .intro p {margin:0;color:var(--muted);max-width:700px;}
+    .pill {border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px;white-space:nowrap;background:white;}
+    .controls,.panel,.metric {background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #18332b08;}
+    .controls {display:grid;grid-template-columns:1.1fr 1fr .8fr .8fr auto;gap:12px;padding:16px;margin-bottom:16px;align-items:end;}
+    label {display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin:0 0 6px;}
+    input,select,button {font:inherit;} input,select {width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;color:var(--ink);}
+    button {border:0;border-radius:8px;background:var(--green);color:#fff;padding:10px 17px;font-weight:650;height:40px;cursor:pointer;} button:hover {background:#17573d;}
+    .metrics {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;} .metric {padding:16px 18px;} .metric span {display:block;color:var(--muted);font-size:12px;} .metric strong {display:block;font-size:25px;margin-top:5px;letter-spacing:-.03em;}
+    .layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr);gap:16px;align-items:start;} .panel {padding:18px;min-width:0;} .panel h2 {font-size:15px;margin:0 0 4px;} .sub {color:var(--muted);font-size:12px;margin:0 0 15px;}
+    .alert {border:1px solid var(--line);border-left:4px solid #c88d3b;background:#fffdf8;padding:12px 13px;border-radius:9px;margin:9px 0;} .alert.high {border-left-color:var(--red);background:#fff9f8;} .alert .top {display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;} .alert p {margin:5px 0 7px;font-weight:600;} .evidence {font-size:11px;color:var(--green);}
+    .empty {color:var(--muted);background:#f8faf8;border:1px dashed var(--line);border-radius:9px;padding:16px;text-align:center;font-size:13px;}
+    .table-wrap {overflow:auto;border:1px solid var(--line);border-radius:9px;} table {width:100%;border-collapse:collapse;font-size:12px;} th {text-align:left;background:#f6f8f6;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;} th,td {padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;} tr:last-child td {border:0;} .frame-id {font-weight:700;color:var(--green);white-space:nowrap;} .confidence {color:var(--muted);white-space:nowrap;}
+    .search {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px;} .search .wide {grid-column:1/-1;} .search input {height:36px;font-size:13px;} .search button {height:36px;padding:7px 13px;font-size:13px;}
+    .question {border-top:1px solid var(--line);margin-top:18px;padding-top:16px;} .answer {margin-top:10px;padding:12px;background:var(--pale);border-radius:9px;font-size:13px;display:none;}
+    .visit-list {display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;} .visit-tag {background:#f1f5f2;color:#4f6258;border-radius:999px;padding:5px 9px;font-size:11px;}
+    .foot {font-size:11px;color:var(--muted);margin-top:16px;} .toast {position:fixed;bottom:18px;right:18px;background:#18332b;color:white;padding:10px 14px;border-radius:9px;opacity:0;transition:.2s;pointer-events:none;} .toast.show {opacity:1;}
+    @media(max-width:900px){.controls{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:520px){main{padding:0 13px 36px;margin:20px auto}header{padding:15px}.controls{grid-template-columns:1fr}.metrics{gap:8px}.metric{padding:12px}.metric strong{font-size:21px}.pill{white-space:normal}}
+  </style>
+</head>
+<body>
+  <header><div class="brand"><span class="mark">⌖</span><span>PERIMETER <span style="font-weight:400;color:#b7c8bf">/ ANALYST</span></span></div><div class="status">● &nbsp; Simulation environment</div></header>
+  <main>
+    <section class="intro"><div><h1>Security activity, with evidence.</h1><p>Review frame events, telemetry context and rule based alerts from a docked drone property simulation.</p></div><div class="pill">ANNOTATED SCENARIOS · NO LIVE VIDEO</div></section>
+    <section class="controls">
+      <div><label for="scenario">Scenario</label><select id="scenario"></select></div>
+      <div><label for="zone">Zone</label><select id="zone"><option value="">All zones</option></select></div>
+      <div><label for="start">From</label><input id="start" type="text" placeholder="ISO timestamp"></div>
+      <div><label for="end">To</label><input id="end" type="text" placeholder="ISO timestamp"></div>
+      <button id="load">Load activity</button>
+    </section>
+    <section class="metrics">
+      <div class="metric"><span>Indexed frames</span><strong id="m-frames">—</strong></div>
+      <div class="metric"><span>Object sightings</span><strong id="m-objects">—</strong></div>
+      <div class="metric"><span>Rule alerts</span><strong id="m-alerts">—</strong></div>
+      <div class="metric"><span>Needs review</span><strong id="m-reviews">—</strong></div>
+    </section>
+    <section class="layout">
+      <div class="panel">
+        <h2 id="scenario-title">Loading scenarios</h2><p class="sub" id="scenario-description"></p>
+        <div id="timeline-summary" class="answer" style="display:block;margin:0 0 18px"></div>
+        <h2>Activity index</h2><p class="sub">Filter by object, text or time. Each row links to a stored frame ID.</p>
+        <div class="search">
+          <div><label for="object">Object type</label><input id="object" placeholder="person, truck, van"></div>
+          <div><label for="text">Text search</label><input id="text" placeholder="gate, parcel, blue"></div>
+          <div class="wide"><button id="search">Search indexed frames</button></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Time / Frame</th><th>Zone</th><th>Activity</th><th>Telemetry</th></tr></thead><tbody id="frames"></tbody></table></div>
+        <div id="no-frames" class="empty" style="display:none;margin-top:10px">No indexed frames match these filters.</div>
+        <div class="question"><h2>Ask the analyst</h2><p class="sub">The analyst uses read-only index and rule tools. Unsupported facts are identified as not shown.</p>
+          <div class="search"><input class="wide" id="question" maxlength="1200" placeholder="What objects were seen?"><div class="wide"><button id="ask">Ask about this timeline</button></div></div>
+          <div id="answer-mode" class="foot"></div><div id="answer" class="answer"></div>
+          <div id="answer-citations" class="visit-list"></div><details id="tool-details" style="display:none;margin-top:10px"><summary class="sub">Tools called</summary><div id="answer-tools" class="visit-list"></div></details>
+        </div>
+        <p class="foot">Descriptions are pre-annotated demo inputs. Confidence values are illustrative estimates, not calibrated probabilities.</p>
+      </div>
+      <aside>
+        <div class="panel"><h2>Security & safety alerts</h2><p class="sub">Deterministic rules with source frames</p><div id="alerts"></div></div>
+        <div class="panel" style="margin-top:16px"><h2>Visit memory</h2><p class="sub">Attribute matching heuristic, not identity recognition</p><div id="visits" class="visit-list"></div></div>
+        <div class="panel" style="margin-top:16px"><h2>Review queue</h2><p class="sub">Uncertain detections held for human review</p><div id="reviews"></div></div>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script>
+    const $ = id => document.getElementById(id);
+    let scenarioData = null;
+    function showToast(message) { const t=$("toast"); t.textContent=message; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+    function element(tag, className, text) { const e=document.createElement(tag); if(className)e.className=className; if(text!==undefined)e.textContent=text; return e; }
+    async function init() {
+      const response=await fetch("/api/scenarios"); const items=await response.json();
+      for(const item of items) { const option=element("option","",item.title); option.value=item.scenario_id; $("scenario").append(option); }
+      $("scenario").addEventListener("change", loadScenario);
+      $("zone").addEventListener("change", loadScenario);
+      $("load").addEventListener("click", loadScenario);
+      $("search").addEventListener("click", searchFrames);
+      $("ask").addEventListener("click", answerQuestion);
+      $("question").addEventListener("keydown", e=>{if(e.key==="Enter")answerQuestion();});
+      await loadScenario();
+    }
+    function queryUrl(extra={}) {
+      const p=new URLSearchParams({id:$("scenario").value,...extra});
+      if($("zone").value)p.set("zone",$("zone").value);
+      if($("start").value)p.set("start",$("start").value);
+      if($("end").value)p.set("end",$("end").value);
+      return "/api/scenario?"+p;
+    }
+    async function loadScenario() {
+      try {
+        const response=await fetch(queryUrl()); const data=await response.json();
+        if(!response.ok)throw new Error(data.error||"Could not load scenario.");
+        scenarioData=data; render(data);
+        const zones=[...new Set(data.visits.flatMap(v=>v.zones).filter(Boolean))].sort();
+        const selected=$("zone").value; $("zone").replaceChildren(element("option","","All zones")); $("zone").options[0].value="";
+        for(const zone of zones){const o=element("option","",zone);o.value=zone;$("zone").append(o);}
+        if(zones.includes(selected))$("zone").value=selected;
+      } catch(error) { showToast(error.message); }
+    }
+    async function searchFrames() {
+      const extra={}; if($("object").value.trim())extra.object_type=$("object").value.trim().toLowerCase(); if($("text").value.trim())extra.q=$("text").value.trim();
+      const response=await fetch(queryUrl(extra)); const data=await response.json(); scenarioData={...scenarioData,...data}; renderFrames(data.frames); showToast(data.frames.length+" matching frame(s)");
+    }
+    function render(data) {
+      $("scenario-title").textContent=data.scenario.title; $("scenario-description").textContent=data.scenario.description;
+      $("timeline-summary").textContent=data.summary||"";
+      $("m-frames").textContent=data.frame_count; $("m-objects").textContent=data.object_count; $("m-alerts").textContent=data.alerts.length; $("m-reviews").textContent=data.reviews.length;
+      renderFrames(data.frames); renderAlerts(data.alerts); renderReviews(data.reviews); renderVisits(data.visits);
+    }
+    function renderFrames(frames) {
+      const body=$("frames"); body.replaceChildren(); $("no-frames").style.display=frames.length?"none":"block";
+      for(const f of frames) {
+        const tr=document.createElement("tr"), timeCell=document.createElement("td"), zone=document.createElement("td"), activity=document.createElement("td"), telemetry=document.createElement("td");
+        timeCell.append(element("div","frame-id",f.frame_id)); timeCell.append(element("div","",f.timestamp.replace("T"," ").replace("Z"," UTC")));
+        zone.textContent=f.zone||"—"; activity.textContent=f.detections.map(d=>d.description||d.object_type).join("; ")||f.description||"No object event";
+        const t=f.telemetry||{}; telemetry.textContent=[t.altitude_m!==undefined?String(t.altitude_m)+" m":"",t.battery_percent!==undefined?String(t.battery_percent)+"% battery":""].filter(Boolean).join(" · ")||"—";
+        tr.append(timeCell,zone,activity,telemetry); body.append(tr);
+      }
+    }
+    function renderAlerts(alerts) {
+      const root=$("alerts"); root.replaceChildren();
+      if(!alerts.length){root.append(element("div","empty","No rule alerts in this scenario."));return;}
+      for(const a of alerts){const card=element("div","alert "+(a.severity==="High"?"high":""));const top=element("div","top");top.append(element("span","",a.rule_id),element("span","",a.severity));card.append(top,element("p","",a.message),element("div","",a.explanation||""),element("div","evidence","Recommended action: "+(a.recommended_action||"Review the cited evidence.")),element("div","evidence","Evidence frames: "+a.evidence_frame_ids.join(", ")));root.append(card);}
+    }
+    function renderReviews(reviews) {
+      const root=$("reviews");root.replaceChildren();if(!reviews.length){root.append(element("div","empty","Nothing waiting for review."));return;}
+      for(const r of reviews){const card=element("div","alert","");card.append(element("p","",r.message),element("div","evidence","Frames: "+r.evidence_frame_ids.join(", ")));root.append(card);}
+    }
+    function renderVisits(visits) {
+      const root=$("visits");root.replaceChildren();if(!visits.length){root.append(element("span","visit-tag","No visits"));return;}
+      for(const v of visits){const label=v.object_type+" · "+v.first_seen.slice(11,16)+" · "+v.frame_ids.length+" frame(s)";root.append(element("span","visit-tag",label));}
+    }
+    function basicAnswer(question) {
+      if(!scenarioData)return ""; question=question.toLowerCase();
+      const objects=new Map(); for(const f of scenarioData.frames||[])for(const d of f.detections){const a=objects.get(d.object_type)||[];a.push(f.frame_id);objects.set(d.object_type,a);}
+      let text;
+      if(question.includes("alert"))text=scenarioData.alerts.length?("There are "+scenarioData.alerts.length+" alert(s): "+scenarioData.alerts.map(a=>a.rule_id+" in "+a.evidence_frame_ids.join(", ")).join("; ")):"The selected timeline has 0 rule alerts.";
+      else if(question.includes("review")||question.includes("uncertain"))text=scenarioData.reviews.length?("There are "+scenarioData.reviews.length+" item(s) in the review queue."):"The selected timeline has 0 review items.";
+      else if(question.includes("visit"))text=scenarioData.visits.length?("The selected timeline has "+scenarioData.visits.length+" heuristic visit(s)."):"The selected timeline has 0 heuristic visits.";
+      else if(question.includes("object")||question.includes("see")||question.includes("video"))text=objects.size?[...objects].map(([name,ids])=>name+": "+ids.join(", ")).join("; "):"The indexed data does not show any object detections.";
+      else if(question.includes("when")||question.includes("time"))text=(scenarioData.frames||[]).map(f=>f.frame_id+" at "+f.timestamp).join("; ")||"The indexed data does not show any frames.";
+      else text="Basic mode supports questions about indexed objects, alerts, review items and visits.";
+      return text;
+    }
+    function renderAnswer(data) {
+      $("answer").style.display="block"; $("answer").textContent=data.answer||"";
+      $("answer-mode").textContent=data.mode==="llm"?"LLM analyst · "+(data.model||"configured model"):"Basic fallback"+(data.fallback_reason==="api_key_missing"?" · API key not configured":data.fallback_reason?" · "+data.fallback_reason:"");
+      const citationRoot=$("answer-citations"); citationRoot.replaceChildren();
+      for(const id of data.citations||[])citationRoot.append(element("span","visit-tag","Frame "+id));
+      const toolRoot=$("answer-tools"); toolRoot.replaceChildren();
+      for(const item of data.tools_called||[]){const label=item.name+(Object.values(item.arguments||{}).some(Boolean)?" · "+Object.entries(item.arguments).filter(([,v])=>v).map(([k,v])=>k+": "+v).join(", "):"");toolRoot.append(element("span","visit-tag",label));}
+      $("tool-details").style.display=(data.tools_called||[]).length?"block":"none";
+    }
+    async function answerQuestion() {
+      const question=$("question").value.trim(); if(!question||!scenarioData)return;
+      $("answer").style.display="block"; $("answer").textContent="Checking the indexed timeline…";
+      $("answer-mode").textContent=""; $("answer-citations").replaceChildren(); $("answer-tools").replaceChildren(); $("tool-details").style.display="none";
+      try {
+        const response=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({scenario_id:$("scenario").value,question,start_time:$("start").value||null,end_time:$("end").value||null,zone:$("zone").value||null,object_type:$("object").value.trim().toLowerCase()||null})});
+        const data=await response.json(); if(!response.ok)throw new Error(data.error||"Analyst request failed.");
+        if(data.summary)$("timeline-summary").textContent=data.summary;
+        renderAnswer(data);
+      } catch(error) {
+        const answer=basicAnswer(question);
+        renderAnswer({answer,citations:[],tools_called:[],mode:"basic",fallback_reason:"api_unavailable"});
+        showToast("Analyst unavailable; using basic answers.");
+      }
+    }
+    init().catch(error=>showToast(error.message));
+  </script>
+</body>
+</html>
