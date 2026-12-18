@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/web/index.html" }
+  ],
+  "functions": {
+    "api/**/*.py": {
+      "maxDuration": 30,
+      "includeFiles": "{src/**,data/demo_scenarios.json,web/index.html,vercel_handler.py}"
+    }
+  }
+}
