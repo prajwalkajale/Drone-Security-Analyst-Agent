@@ -249,6 +249,13 @@ def test_basic_fallback_answers_requested_questions_with_matching_evidence():
     assert "2 heuristic visit" in truck["answer"]
     assert set(truck["citations"]) == {"RT-001", "RT-002", "RT-003"}
 
+    truck_count = basic_answer(
+        "How many times did the blue Ford F150 visit?",
+        frames, alerts, result["visits"], result["reviews"],
+    )
+    assert "2 heuristic visit" in truck_count["answer"]
+    assert set(truck_count["citations"]) == {"RT-001", "RT-002", "RT-003"}
+
     absent = basic_answer("Was there a red motorcycle?", frames, alerts, result["visits"], result["reviews"])
     assert "does not show a red motorcycle" in absent["answer"]
     assert absent["citations"] == []

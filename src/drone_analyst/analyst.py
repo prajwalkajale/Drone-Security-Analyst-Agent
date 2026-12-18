@@ -532,7 +532,8 @@ def basic_answer(
             answer = "Overnight indexed activity: " + ". ".join(details) + "."
             citations = [frame["frame_id"] for frame in overnight]
             status = "supported"
-    elif any(phrase in q for phrase in ("was there", "is there", "did you see", "any ")):
+    elif any(re.search(rf"\b{re.escape(phrase)}\b", q) for phrase in
+             ("was there", "is there", "did you see", "any")):
         stop_words = {"was", "is", "there", "did", "you", "see", "any", "a", "an", "the", "in", "on", "at", "during", "this", "timeline"}
         terms = [word for word in re.findall(r"[a-z0-9]+", q) if word not in stop_words]
         matches = [frame for frame in frames if terms and all(term in frame_text(frame) for term in terms)]
